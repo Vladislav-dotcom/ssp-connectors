@@ -1,0 +1,1 @@
+"""amoCRM / Kommo connector snapshot."""

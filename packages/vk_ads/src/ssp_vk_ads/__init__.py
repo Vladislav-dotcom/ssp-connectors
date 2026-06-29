@@ -1,0 +1,1 @@
+"""VK Ads connector snapshot."""

@@ -1,0 +1,37 @@
+[project]
+name = "ssp-connectors"
+version = "0.1.0"
+description = "Snapshot of ETL connectors extracted from SSP Dashboard (not synced with SSP)"
+requires-python = ">=3.12"
+readme = "README.md"
+
+[tool.uv.workspace]
+members = [
+    "packages/core",
+    "packages/amocrm",
+    "packages/finolog",
+    "packages/cbr",
+    "packages/metrika",
+    "packages/direct",
+    "packages/facebook_ads",
+    "packages/gads",
+    "packages/xads",
+    "packages/linkedin",
+    "packages/vk_ads",
+    "packages/gsheets",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "aiosqlite>=0.20",
+    "tzdata>=2024.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["packages"]
+pythonpath = ["packages/core/src"]

@@ -1,0 +1,1 @@
+"""Finolog connector snapshot."""
