@@ -1,8 +1,25 @@
 # ssp-connectors
 
-Одноразовый **snapshot** ETL-коннекторов из [SSP Dashboard](../SSP_dashboard).
+Одноразовый **snapshot** ETL-коннекторов из [SSP Dashboard](https://github.com/Vladislav-dotcom/SSP_dashboard).
 
 **Не синхронизируется** с SSP Dashboard — форкайте и адаптируйте под свой проект.
+
+## Автообновление отключено
+
+Этот репозиторий **полностью отдельный** от `SSP_dashboard`:
+
+| Что | Есть связь? |
+|-----|-------------|
+| Push в `SSP_dashboard` → обновляет `ssp-connectors` | **Нет** |
+| Deploy SSP на VPS → трогает `ssp-connectors` | **Нет** |
+| Submodule / git subtree между репо | **Нет** |
+| GitHub webhooks между репо | **Нет** |
+| CI в `SSP_dashboard`, который пушит сюда | **Нет** |
+
+Push в `SSP_dashboard` запускает только CI/deploy **дашборда**.  
+Push в `ssp-connectors` запускает только CI **этого** репо (тесты, без деплоя).
+
+Подробнее: [docs/NO_AUTO_SYNC.md](docs/NO_AUTO_SYNC.md)
 
 ## Пакеты
 
@@ -33,7 +50,7 @@ uv run pytest packages/ -q
 Установка одного пакета в другой проект:
 
 ```bash
-pip install "ssp-amocrm @ git+https://github.com/YOUR_ORG/ssp-connectors.git@v0.1.0#subdirectory=packages/amocrm"
+pip install "ssp-amocrm @ git+https://github.com/Vladislav-dotcom/ssp-connectors.git@v0.1.0#subdirectory=packages/amocrm"
 ```
 
 ## Структура пакета
